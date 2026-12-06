@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мир любимых сказок — виртуальный музей</title>
+  <meta name="description" content="Виртуальный музей детского творчества по мотивам любимых сказок">
+  <link rel="stylesheet" href="res/main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar"><a class="logo" href="#top"><span>✦</span> Мир любимых <b>сказок</b></a><nav><a href="#about">О музее</a><a href="#collection">Экспозиция</a><a href="#halls">Техники</a></nav></header>
+  <main id="top">
+    <section class="hero"><div class="hero-inner"><p class="kicker">Виртуальный музей · детское творчество</p><h1>Мир любимых<br><em>сказок</em></h1><p class="hero-copy">Добро пожаловать в онлайн-галерею юных мастеров! Здесь знакомые с детства истории оживают в пластилине и цветных карандашах.</p><a class="hero-link" href="#collection">Открыть экспозицию <span>↓</span></a></div><div class="hero-count"><strong>5</strong><span>экспонатов<br>в коллекции</span></div></section>
+    <section class="about section" id="about"><div class="section-number">01 / О музее</div><div><h2>Сказка, созданная руками</h2><p>Каждый экспонат нашей онлайн-галереи — это особенный взгляд ребёнка на любимую историю. Объёмные композиции из пластилина и рисунки цветными карандашами бережно хранят фантазию, тепло и искренность юных авторов.</p></div></section>
+    <section class="collection section" id="collection"><div class="section-head"><div><div class="section-number">02 / Экспозиция выставки</div><h2>Знакомые истории<br>в новом формате</h2></div><p>Выберите технику или познакомьтесь со всеми работами.</p></div><div class="filters" id="halls"><button class="active" data-filter="all">Все <b>5</b></button><button data-filter="plasticine">Пластилинография <b>4</b></button><button data-filter="pencils">Цветные карандаши <b>1</b></button></div><div class="cards" id="cards"></div></section>
+    <section class="closing section"><p>«У каждой сказки есть свой художник — тот, кто умеет увидеть чудо и поделиться им».</p></section>
+  </main>
+  <footer><span>✦ Мир любимых сказок</span><span>Виртуальный музей детского творчества</span><span>© 2026</span></footer>
+  <dialog id="modal"><button class="close" aria-label="Закрыть">×</button><div id="modal-body"></div></dialog>
+  <script>
+    const data=[
+      ['01','Лиса и Колобок','Пластилинография','2','plasticine','Русская народная сказка','Яркая объёмная композиция запечатлела кульминационный момент сказки «Колобок». Хитрая рыжая Лиса в нарядном розовом сарафане с улыбкой держит на лапке румяного Колобка, а сверху за сценой с интересом наблюдает лесная птичка.'],
+      ['02','Курочка Ряба','Пластилинография','3','plasticine','Русская народная сказка','Детализированное панно с изображением сказочной курочки в уютном гнезде. Каждое перышко слеплено вручную и уложено слоями, создавая настоящий объём. Под крылом у курочки виднеется то самое заветное яичко.'],
+      ['03','В гостях у сказки: Бабушка и Колобок','Рельефная аппликация из пластилина (пластилинография)','4','plasticine','Тёплая домашняя сцена','У натопленной русской печи, на которой сладко дремлет рыжий кот, бабушка в традиционном костюме держит только что испечённого Колобка. За окном уже видна жёлтая лесная тропинка, по которой герою предстоит отправиться в путешествие.'],
+      ['04','Золотая рыбка','Пластилинография','5','plasticine','По сказке А. С. Пушкина','Динамичная иллюстрация к знаменитой сказке А. С. Пушкина. Золотая рыбка в короне выпрыгивает из бушующих синих волн с белыми барашками пены. Плавные мазки пластилина передают движение морской стихии и блеск чешуи волшебной героини.'],
+      ['05','Теремок','Рисунок цветными карандашами','6','pencils','Русская народная сказка','Добрая иллюстрация к сказке «Теремок». В окошках резного деревянного домика уютно устроились Лягушка-квакушка, Мышка-норушка, Волчок, Зайчик и Лисичка у самовара. А из-за крыши с любопытством выглядывает большой бурый Медведь.']
+    ];
+    const cards=document.querySelector('#cards');
+    function render(filter='all'){cards.innerHTML=data.filter(x=>filter==='all'||x[4]===filter).map(x=>`<article class="card" data-id="${x[0]}" tabindex="0" role="button" aria-label="Открыть описание экспоната «${x[1]}»"><div class="card-photo"><img src="фото/${x[3]}.jpg" alt="${x[1]}" loading="lazy"><span>№ ${x[0]}</span></div><div class="card-text"><small>${x[5]}</small><h3>«${x[1]}»</h3><p>${x[2]}</p><button class="open" tabindex="-1">Подробнее <b>↗</b></button></div></article>`).join('');document.querySelectorAll('.card').forEach(card=>{card.onclick=()=>openExhibit(card.dataset.id);card.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openExhibit(card.dataset.id);}}});}
+    function openExhibit(id){const x=data.find(item=>item[0]===id);document.querySelector('#modal-body').innerHTML=`<div class="modal-photo"><img src="фото/${x[3]}.jpg" alt="${x[1]}"></div><div class="modal-text"><small>Экспонат № ${x[0]} · ${x[5]}</small><h2>«${x[1]}»</h2><p><b>Техника:</b> ${x[2]}</p><p>${x[6]}</p></div>`;document.querySelector('#modal').showModal();}
+    document.querySelectorAll('.filters button').forEach(button=>button.onclick=()=>{document.querySelectorAll('.filters button').forEach(item=>item.classList.remove('active'));button.classList.add('active');render(button.dataset.filter);});document.querySelector('.close').onclick=()=>document.querySelector('#modal').close();document.querySelector('#modal').onclick=event=>{if(event.target.id==='modal')event.target.close();};render();
+  </script>
+</body></html>
